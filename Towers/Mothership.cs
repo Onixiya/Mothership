@@ -111,7 +111,7 @@
 			mothership.cost=975;
             mothership.radius=1;
             mothership.range=40;
-			mothership.towerSet=(TowerSet)16;
+			mothership.towerSet=TowerSet.Hero;
             mothership.display=new(Name+"-CorePrefab");
 			mothership.tier=1;
 			mothership.tiers=new(new[]{1,0,0});
@@ -142,8 +142,8 @@
 			TowerModel mothership=Base().Clone<TowerModel>();
 			mothership.name=Name+" 2";
 			mothership.range+=7;
-			mothership.tier=2;
-			mothership.tiers=new(new[]{2,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 3",Name+" 3")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 2");
@@ -154,8 +154,8 @@
 		public TowerModel Level3(){
 			TowerModel mothership=Level2().Clone<TowerModel>();
 			mothership.name=Name+" 3";
-			mothership.tier=3;
-			mothership.tiers=new(new[]{3,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 4",Name+" 4")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 3");
@@ -166,8 +166,8 @@
 		public TowerModel Level4(){
 			TowerModel mothership=Level3().Clone<TowerModel>();
 			mothership.name=Name+" 4";
-			mothership.tier=4;
-			mothership.tiers=new(new[]{4,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 5",Name+" 5")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 4");
@@ -229,8 +229,8 @@
 		public TowerModel Level5(){
 			TowerModel mothership=Level4().Clone<TowerModel>();
 			mothership.name=Name+" 5";
-			mothership.tier=5;
-			mothership.tiers=new(new[]{5,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 6",Name+" 6")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 5");
@@ -243,8 +243,8 @@
 		public TowerModel Level6(){
 			TowerModel mothership=Level5().Clone<TowerModel>();
 			mothership.name=Name+" 6";
-			mothership.tier=6;
-			mothership.tiers=new(new[]{6,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 7",Name+" 7")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 6");
@@ -258,8 +258,8 @@
 		public TowerModel Level7(){
 			TowerModel mothership=Level6().Clone<TowerModel>();
 			mothership.name=Name+" 7";
-			mothership.tier=7;
-			mothership.tiers=new(new[]{7,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 8",Name+" 8")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 7");
@@ -270,8 +270,8 @@
 		public TowerModel Level8(){
 			TowerModel mothership=Level7().Clone<TowerModel>();
 			mothership.name=Name+" 8";
-			mothership.tier=8;
-			mothership.tiers=new(new[]{8,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 9",Name+" 9")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 8");
@@ -297,8 +297,8 @@
 		public TowerModel Level9(){
 			TowerModel mothership=Level8().Clone<TowerModel>();
 			mothership.name=Name+" 9";
-			mothership.tier=9;
-			mothership.tiers=new(new[]{9,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 10",Name+" 10")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 9");
@@ -327,8 +327,8 @@
 			TowerModel mothership=Level9().Clone<TowerModel>();
 			mothership.name=Name+" 10";
 			mothership.display=new(Name+"-Prefab");
-			mothership.tier=10;
-			mothership.tiers=new(new[]{10,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
             mothership.portrait=new("Ui["+Name+"-Portrait]");
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 11",Name+" 11")};
             SetSounds(mothership,Name+"-",true,true,true,false);
@@ -375,8 +375,8 @@
 		public TowerModel Level11(){
 			TowerModel mothership=Level10().Clone<TowerModel>();
 			mothership.name=Name+" 11";
-			mothership.tier=11;
-			mothership.tiers=new(new[]{11,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 12",Name+" 12")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 11");
@@ -389,8 +389,8 @@
 		public TowerModel Level12(){
 			TowerModel mothership=Level11().Clone<TowerModel>();
 			mothership.name=Name+" 12";
-			mothership.tier=12;
-			mothership.tiers=new(new[]{12,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 13",Name+" 13")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 12");
@@ -405,8 +405,8 @@
 		public TowerModel Level13(){
 			TowerModel mothership=Level12().Clone<TowerModel>();
 			mothership.name=Name+" 13";
-			mothership.tier=13;
-			mothership.tiers=new(new[]{13,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 14",Name+" 14")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 13");
@@ -419,8 +419,8 @@
 		public TowerModel Level14(){
 			TowerModel mothership=Level13().Clone<TowerModel>();
 			mothership.name=Name+" 14";
-			mothership.tier=14;
-			mothership.tiers=new(new[]{14,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 15",Name+" 15")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 14");
@@ -434,8 +434,8 @@
 		public TowerModel Level15(){
 			TowerModel mothership=Level14().Clone<TowerModel>();
 			mothership.name=Name+" 15";
-			mothership.tier=15;
-			mothership.tiers=new(new[]{15,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 16",Name+" 16")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 15");
@@ -452,8 +452,8 @@
 		public TowerModel Level16(){
 			TowerModel mothership=Level15().Clone<TowerModel>();
 			mothership.name=Name+" 16";
-			mothership.tier=16;
-			mothership.tiers=new(new[]{16,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 17",Name+" 17")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 16");
@@ -492,8 +492,8 @@
 		public TowerModel Level17(){
 			TowerModel mothership=Level16().Clone<TowerModel>();
 			mothership.name=Name+" 17";
-			mothership.tier=17;
-			mothership.tiers=new(new[]{17,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 18",Name+" 18")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 17");
@@ -504,8 +504,8 @@
 		public TowerModel Level18(){
 			TowerModel mothership=Level17().Clone<TowerModel>();
 			mothership.name=Name+" 18";
-			mothership.tier=18;
-			mothership.tiers=new(new[]{18,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 19",Name+" 19")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 18");
@@ -523,8 +523,8 @@
 		public TowerModel Level19(){
 			TowerModel mothership=Level18().Clone<TowerModel>();
 			mothership.name=Name+" 19";
-			mothership.tier=19;
-			mothership.tiers=new(new[]{19,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new UpgradePathModel[]{new(Name+" Level 20",Name+" 20")};
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 19");
@@ -536,8 +536,8 @@
 			TowerModel mothership=Level19().Clone<TowerModel>();
 			mothership.name=Name+" 20";
 			mothership.display=new(Name+"-FathershipPrefab");
-			mothership.tier=20;
-			mothership.tiers=new(new[]{20,0,0});
+			mothership.tier+=1;
+			mothership.tiers[0]+=1;
 			mothership.upgrades=new(0);
             mothership.portrait=new("Ui["+Name+"-FathershipPortrait]");
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
