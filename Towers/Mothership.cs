@@ -50,6 +50,9 @@
             LocManager.textTable.Add(Name,"Tal'darim Mothership");
 			LocManager.textTable.Add(Name+" Description","Capital ships often found leading the Tal'darim Death Fleet");
             LocManager.textTable.Add(Name+" Short Description","Capital Ship");
+            LocManager.textTable.Add("Time Warp Ability Description","Temporarily warps time and space in a small area to force bloons to half their speed");
+            LocManager.textTable.Add("Blink Ability Description","Teleports to a nearby area");
+            LocManager.textTable.Add("Summon Death Fleet","Warps in 4 temporary Destroyers with beefed up range and damage");
 			LocManager.textTable.Add(Name+" Level 1 Description","Fires charged psionic bolts at bloons");
 			LocManager.textTable.Add(Name+" Level 2 Description","Further range");
 			LocManager.textTable.Add(Name+" Level 3 Description","Increases damage dealt");
@@ -283,7 +286,7 @@
             DarkshiftModel teleModel=blink.behaviors.GetModel<DarkshiftModel>();
             blink.name="Blink";
             blink.displayName="Blink";
-            blink.description=LocManager.GetText(Name+" Level 8 Description").Split(':')[1].Remove(0,1);;
+            blink.description="Blink Ability Description";
             blink.cooldown=50;
 			blink.icon=new("Ui["+Name+"-BlinkIcon]");
             blink.addedViaUpgrade=Name+" Level 8";
