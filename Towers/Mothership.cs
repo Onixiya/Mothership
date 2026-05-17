@@ -37,9 +37,11 @@
 			for(int i=1;i<21;i++){
 				if(i>9){
 					//avoids it going too high
-					upgradeList.Add(new(Name+" Level "+i,0,(int)Math.Round(upgradeList.Last().xpCost*1.1),new(),0,i-1,0,"",Name+" Level "+i));
+					upgradeList.Add(new(Name+" Level "+i,0,(int)Math.Round(upgradeList.Last().xpCost*1.1),new(),0,i-1,0,"",
+                        Name+" Level "+i));
 				}else{
-					upgradeList.Add(new(Name+" Level "+i,0,(int)Math.Round(upgradeList.Last().xpCost*1.55),new(),0,i-1,0,"",Name+" Level "+i));
+					upgradeList.Add(new(Name+" Level "+i,0,(int)Math.Round(upgradeList.Last().xpCost*1.55),new(),0,i-1,0,"",
+                        Name+" Level "+i));
 				}
 			}
 			return upgradeList.ToArray();
@@ -50,13 +52,15 @@
             LocManager.textTable.Add(Name,"Tal'darim Mothership");
 			LocManager.textTable.Add(Name+" Description","Capital ships often found leading the Tal'darim Death Fleet");
             LocManager.textTable.Add(Name+" Short Description","Capital Ship");
-            LocManager.textTable.Add("Time Warp Ability Description","Temporarily warps time and space in a small area to force bloons to half their speed");
+            LocManager.textTable.Add("Time Warp Ability Description","Temporarily warps time and space in a small area to force bloons to"+
+                " half their speed");
             LocManager.textTable.Add("Blink Ability Description","Teleports to a nearby area");
             LocManager.textTable.Add("Summon Death Fleet","Warps in 4 temporary Destroyers with beefed up range and damage");
 			LocManager.textTable.Add(Name+" Level 1 Description","Fires charged psionic bolts at bloons");
 			LocManager.textTable.Add(Name+" Level 2 Description","Further range");
 			LocManager.textTable.Add(Name+" Level 3 Description","Increases damage dealt");
-			LocManager.textTable.Add(Name+" Level 4 Description","Time Warp: Temporarily warps time and space in a small area to force bloons to half their speed");
+			LocManager.textTable.Add(Name+" Level 4 Description","Time Warp: Temporarily warps time and space in a small area to force"+
+                " bloons to half their speed");
 			LocManager.textTable.Add(Name+" Level 5 Description","Adds more pierce and faster attack speed");
 			LocManager.textTable.Add(Name+" Level 6 Description","Even further range");
 			LocManager.textTable.Add(Name+" Level 7 Description","Deals more damage");
@@ -68,7 +72,8 @@
 			LocManager.textTable.Add(Name+" Level 13 Description","Faster attack speed");
 			LocManager.textTable.Add(Name+" Level 14 Description","Increases attack range");
 			LocManager.textTable.Add(Name+" Level 15 Description","Detects camo bloons");
-			LocManager.textTable.Add(Name+" Level 16 Description","Summon Death Fleet: Warps in 4 temporary Destroyers with beefed up range and damage");
+			LocManager.textTable.Add(Name+" Level 16 Description","Summon Death Fleet: Warps in 4 temporary Destroyers with beefed up"+
+                " range and damage");
 			LocManager.textTable.Add(Name+" Level 17 Description","Decreases Time Warp cooldown");
 			LocManager.textTable.Add(Name+" Level 18 Description","All bloon types can now be damaged and affected by abilities");
 			LocManager.textTable.Add(Name+" Level 19 Description","Summonning the Death Fleet warps in 3 more Destroyers");
@@ -176,13 +181,14 @@
 			appliedUpgrades.Add(Name+" Level 4");
 			mothership.appliedUpgrades=appliedUpgrades.ToArray();
 			AbilityModel timeWarp=BlankAbilityModel.Clone<AbilityModel>();
-            timeWarp.name="Time Warp";
-            timeWarp.displayName=timeWarp.name;
+            timeWarp.modelName="Time Warp";
+            timeWarp.displayName=timeWarp.modelName;
             timeWarp.description=LocManager.GetText(Name+" Level 4 Description").Split(':')[1].Remove(0,1);
 			timeWarp.icon=new("Ui["+Name+"-TimeWarpIcon]");
 			timeWarp.addedViaUpgrade=Name+" Level 4";
 			List<Model>timeWarpBehav=timeWarp.behaviors.ToList();
-            timeWarpBehav.Add(gameModel.GetTowerFromId("SuperMonkey-040").behaviors.GetModel<AbilityModel>().behaviors.GetModelClone<ActivateAttackModel>());
+            timeWarpBehav.Add(gameModel.GetTowerFromId("SuperMonkey-040").behaviors.GetModel<AbilityModel>().behaviors.
+                GetModelClone<ActivateAttackModel>());
             string s1=Name+"-"+new System.Random().Next(1,10);
             string s2=Name+"-"+new System.Random().Next(1,10);
             timeWarpBehav.Add(new CreateSoundOnAbilityModel(Name+"-TimeWarp",null,new(s1,new(s1)),new(s2,new(s2))));
@@ -207,7 +213,8 @@
 			timeWarpProjFilterList.Add(new FilterOutTagModel("FilterOutTagModel","Moabs",new(0)));
             timeWarpProjFilter.filters=timeWarpProjFilterList.ToArray();
             timeWarpProjectile.collisionPasses[0]=-1;
-			SlowModel slowModel=gameModel.GetTowerFromId("GlueGunner-001").behaviors.GetModel<AttackModel>().weapons[0].projectile.behaviors.GetModelClone<SlowModel>();
+			SlowModel slowModel=gameModel.GetTowerFromId("GlueGunner-001").behaviors.GetModel<AttackModel>().weapons[0].projectile.
+                behaviors.GetModelClone<SlowModel>();
 			timeWarpProjectileBehav.Add(slowModel);
 			timeWarpProjectile.behaviors=timeWarpProjectileBehav.ToArray();
             slowModel.mutationId="TimeWarp-Slow";
@@ -281,11 +288,12 @@
 			mothership.appliedUpgrades=appliedUpgrades.ToArray();
 			AbilityModel blink=BlankAbilityModel.Clone<AbilityModel>();
 			List<Model>blinkBehav=blink.behaviors.ToList();
-            blinkBehav.Add(gameModel.GetTowerFromId("SuperMonkey-003").behaviors.GetModel<AbilityModel>().behaviors.GetModelClone<DarkshiftModel>());
+            blinkBehav.Add(gameModel.GetTowerFromId("SuperMonkey-003").behaviors.GetModel<AbilityModel>().behaviors.
+                GetModelClone<DarkshiftModel>());
 			blink.behaviors=blinkBehav.ToArray();
             DarkshiftModel teleModel=blink.behaviors.GetModel<DarkshiftModel>();
-            blink.name="Blink";
-            blink.displayName="Blink";
+            blink.modelName="Blink";
+            blink.displayName=blink.modelName;
             blink.description="Blink Ability Description";
             blink.cooldown=50;
 			blink.icon=new("Ui["+Name+"-BlinkIcon]");
@@ -307,8 +315,8 @@
 			appliedUpgrades.Add(Name+" Level 9");
 			mothership.appliedUpgrades=appliedUpgrades.ToArray();
             Il2CppReferenceArray<Model>mothershipBehav=mothership.behaviors;
-			ProjectileFilterModel filter=mothershipBehav.GetModel<AbilityModel>("Time Warp").behaviors.GetModel<ActivateAttackModel>().attacks[0].weapons[0].projectile
-                .behaviors.GetModel<ProjectileFilterModel>();
+			ProjectileFilterModel filter=mothershipBehav.GetModels<AbilityModel>().First(a=>a.modelName=="Time Warp").behaviors.
+                GetModel<ActivateAttackModel>().attacks[0].weapons[0].projectile.behaviors.GetModel<ProjectileFilterModel>();
 			List<FilterModel>filterList=filter.filters.ToList();
 			filterList.Add(filter.filters[1].Clone<FilterModel>());
             filter.filters=filterList.ToArray();
@@ -341,19 +349,21 @@
 			mothership.range+=50;
 			List<Model>mothershipBehav=mothership.behaviors.ToList();
             mothershipBehav.RemoveModel<CreateSoundOnTowerPlaceModel>();
-            Il2CppReferenceArray<Model>timeWarpBehav=mothershipBehav.GetModel<AbilityModel>("Time Warp").behaviors;
+            Il2CppReferenceArray<Model>timeWarpBehav=mothershipBehav.GetAbility("Time Warp").behaviors;
             timeWarpBehav.GetModel<ActivateAttackModel>().attacks[0].range=mothership.range;
             CreateSoundOnAbilityModel csoam=timeWarpBehav.GetModel<CreateSoundOnAbilityModel>();
             csoam.sound=null;
             csoam.heroSound=new(Name+"-Ability1",new(Name+"-Ability1"));
             csoam.heroSound2=new(Name+"-Ability2",new(Name+"-Ability2"));
-            AbilityModel blink=mothershipBehav.GetModel<AbilityModel>("Blink");
+            AbilityModel blink=mothershipBehav.GetAbility("Blink");
             List<Model>blinkBehav=blink.behaviors.ToList();
-            blinkBehav.Add(new CreateSoundOnAbilityModel(Name+"-Blink",null,new(Name+"-Blink1",new(Name+"-Blink1")),new(Name+"-Blink2",new(Name+"-Blink2"))));
+            blinkBehav.Add(new CreateSoundOnAbilityModel(Name+"-Blink",null,new(Name+"-Blink1",new(Name+"-Blink1")),new(Name+"-Blink2",
+                new(Name+"-Blink2"))));
             blink.behaviors=blinkBehav.ToArray();
             mothershipBehav.GetModel<DisplayModel>().display=new(mothership.display.guidRef);
 			AttackModel terminator=mothershipBehav.GetModel<AttackModel>();
-            terminator.weapons[0]=gameModel.GetTowerFromId("BallOfLightTower").behaviors.GetModel<AttackModel>().weapons[0].Clone<WeaponModel>();
+            terminator.weapons[0]=gameModel.GetTowerFromId("BallOfLightTower").behaviors.GetModel<AttackModel>().weapons[0].
+                Clone<WeaponModel>();
             WeaponModel terminatorWeapon=terminator.weapons[0];
             terminator.range=mothership.range;
             terminator.addsToSharedGrid=false;
@@ -384,7 +394,7 @@
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 11");
 			mothership.appliedUpgrades=appliedUpgrades.ToArray();
-			AbilityModel blink=mothership.behaviors.GetModel<AbilityModel>("Blink");
+			AbilityModel blink=mothership.behaviors.GetAbility("Blink");
             blink.behaviors.GetModel<DarkshiftModel>().restrictToTowerRadius=false;
             blink.cooldown-=15;
 			return mothership;
@@ -398,7 +408,8 @@
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 12");
 			mothership.appliedUpgrades=appliedUpgrades.ToArray();
-			ProjectileModel timeWarpProj=mothership.behaviors.GetModel<AbilityModel>("Time Warp").behaviors.GetModel<ActivateAttackModel>().attacks[0].weapons[0].projectile;
+			ProjectileModel timeWarpProj=mothership.behaviors.GetAbility("Time Warp").behaviors.GetModel<ActivateAttackModel>().
+                attacks[0].weapons[0].projectile;
             timeWarpProj.radius+=10;
 			Il2CppReferenceArray<Model>timeWarpProjBehav=timeWarpProj.behaviors;
             timeWarpProjBehav.GetModel<AgeModel>().lifespan+=10;
@@ -430,7 +441,7 @@
 			mothership.appliedUpgrades=appliedUpgrades.ToArray();
 			mothership.range+=15;
 			Il2CppReferenceArray<Model>mothershipBehav=mothership.behaviors;
-            mothershipBehav.GetModel<AbilityModel>("Time Warp").behaviors.GetModel<ActivateAttackModel>().attacks[0].range=mothership.range;
+            mothershipBehav.GetAbility("Time Warp").behaviors.GetModel<ActivateAttackModel>().attacks[0].range=mothership.range;
             mothershipBehav.GetModel<AttackModel>().range=mothership.range;
 			return mothership;
 		}
@@ -472,15 +483,16 @@
             destroyerWarpProjBehav.GetModel<DisplayModel>().display=new(destroyerWarpProj.display.guidRef);
             destroyerWarpProjBehav.GetModel<CreateTowerModel>().tower=TowerTypes["TaldarimDestroyer"].TowerModels[0];
 			AbilityModel deathFleet=BlankAbilityModel.Clone<AbilityModel>();
-			deathFleet.name="Death Fleet";
+			deathFleet.modelName="Death Fleet";
             deathFleet.icon=new("Ui["+Name+"-DeathFleetIcon]");
             deathFleet.displayName="Summon Death Fleet";
             deathFleet.cooldown=80;
             deathFleet.addedViaUpgrade=Name+" Level 16";
 			List<Model>deathFleetBehav=deathFleet.behaviors.ToList();
-            deathFleetBehav.Add(gameModel.GetTowerFromId("SuperMonkey-040").behaviors.GetModel<AbilityModel>().behaviors.GetModelClone<ActivateAttackModel>());
-            deathFleetBehav.Add(new CreateSoundOnAbilityModel(Name+"-DeathFleet",null,
-                new(Name+"-Ability1",new(Name+"-Ability2")),new(Name+"-Ability2",new(Name+"-Ability2"))));
+            deathFleetBehav.Add(gameModel.GetTowerFromId("SuperMonkey-040").behaviors.GetModel<AbilityModel>().behaviors.
+                GetModelClone<ActivateAttackModel>());
+            deathFleetBehav.Add(new CreateSoundOnAbilityModel(Name+"-DeathFleet",null,new(Name+"-Ability1",new(Name+"-Ability2")),
+                new(Name+"-Ability2",new(Name+"-Ability2"))));
 			ActivateAttackModel deathFleetAttack=deathFleetBehav.GetModel<ActivateAttackModel>();
             deathFleetAttack.turnOffExisting=false;
             deathFleetAttack.attacks[0]=destroyerWarp;
@@ -501,7 +513,7 @@
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 17");
 			mothership.appliedUpgrades=appliedUpgrades.ToArray();
-			mothership.behaviors.GetModel<AbilityModel>("Time Warp").cooldown-=20;
+			mothership.behaviors.GetAbility("Time Warp").cooldown-=20;
 			return mothership;
 		}
 		public TowerModel Level18(){
@@ -517,7 +529,8 @@
 			foreach(var weapon in mothershipBehav.GetModel<AttackModel>().weapons){
                 weapon.projectile.behaviors.GetModel<DamageModel>().immuneBloonProperties=0;
             }
-			ProjectileModel timeWarpProj=mothershipBehav.GetModel<AbilityModel>("Time Warp").behaviors.GetModel<ActivateAttackModel>().attacks[0].weapons[0].projectile;
+			ProjectileModel timeWarpProj=mothershipBehav.GetAbility("Time Warp").behaviors.GetModel<ActivateAttackModel>().
+                attacks[0].weapons[0].projectile;
             List<Model>timeWarpProjBehav=timeWarpProj.behaviors.ToList();
 			timeWarpProjBehav.RemoveModel<ProjectileFilterModel>();
 			timeWarpProj.behaviors=timeWarpProjBehav.ToArray();
@@ -532,7 +545,8 @@
 			List<string>appliedUpgrades=mothership.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 19");
 			mothership.appliedUpgrades=appliedUpgrades.ToArray();
-			mothership.behaviors.GetModel<AbilityModel>("Death Fleet").behaviors.GetModel<ActivateAttackModel>().attacks[0].weapons[0].rate=0.0125f;
+			mothership.behaviors.GetAbility("Death Fleet").behaviors.GetModel<ActivateAttackModel>().attacks[0].weapons[0].
+                rate=0.0125f;
 			return mothership;
 		}
 		public TowerModel Level20(){
@@ -568,14 +582,14 @@
 			phoenixWarpProjBehav.GetModel<DisplayModel>().display=new(phoenixWarpProj.display.guidRef);
             phoenixWarpProjBehav.GetModel<CreateTowerModel>().tower=TowerTypes["TaldarimPhoenix"].TowerModels[0];
 			List<Model>mothershipBehav=mothership.behaviors.ToList();
-			AbilityModel deathFleet=mothershipBehav.GetModel<AbilityModel>("Death Fleet");
+			AbilityModel deathFleet=mothershipBehav.GetAbility("Death Fleet");
             deathFleet.cooldown-=30;
 			ActivateAttackModel deathFleetAttack=deathFleet.behaviors.GetModel<ActivateAttackModel>();
 			List<AttackModel>deathFleetAttackList=deathFleetAttack.attacks.ToList();
             deathFleetAttackList.Add(carrierWarp);
             deathFleetAttackList.Add(phoenixWarp);
 			deathFleetAttack.attacks=deathFleetAttackList.ToArray();
-			AttackModel timeWarp=mothershipBehav.GetModel<AbilityModel>("Time Warp").behaviors.GetModel<ActivateAttackModel>().attacks[0];
+			AttackModel timeWarp=mothershipBehav.GetAbility("Time Warp").behaviors.GetModel<ActivateAttackModel>().attacks[0];
             timeWarp.weapons[0].rate=14;
             timeWarp.weapons[0].projectile.radius*=2;
             timeWarp.weapons[0].projectile.behaviors.GetModel<DisplayModel>().scale*=2;
@@ -586,7 +600,7 @@
 			mothershipBehav.RemoveModel("Time Warp");
             mothershipBehav.Add(timeWarp);
             mothershipBehav.Add(carrierTower.behaviors.GetModelClone<AttackModel>());
-            mothershipBehav.GetModel<AbilityModel>("Blink").cooldown-=10;
+            mothershipBehav.GetAbility("Blink").cooldown-=10;
 			mothership.behaviors=mothershipBehav.ToArray();
 			return mothership;
 		}
