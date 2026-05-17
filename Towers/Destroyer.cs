@@ -26,7 +26,7 @@
             destroyerBehav.RemoveModel<CreateSoundOnUpgradeModel>();
             destroyerBehav.RemoveModel<CreateEffectOnUpgradeModel>();
             destroyerBehav.Add(SelectedSoundModel.Clone());
-			destroyerBehav.Add(new TowerExpireModel("TowerExpireModel",30,9999,false,false));
+			destroyerBehav.Add(new TowerExpireModel("TowerExpireModel",30,9999,false,false,"",""));
             DisplayModel display=destroyerBehav.GetModel<DisplayModel>();
 			display.display=destroyer.display;
             display.positionOffset=new(0,0,190);
@@ -45,7 +45,7 @@
             beamBehav.GetModel<DamageModel>().damage=0.45f;
             beamBehav.GetModel<CreateLightningEffectModel>().lifeSpan=0.1f;
 			destroyer.behaviors=destroyerBehav.ToArray();
-            SetSounds(destroyer,Name+"-",true,true,false,false);
+            SetSounds(destroyer,Name+"-",true,true,false,false,false);
             LocManager.textTable.Add("TaldarimDestroyer","Tal'darim Destroyer");
 			return destroyer;
         }

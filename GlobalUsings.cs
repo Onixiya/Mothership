@@ -27,4 +27,6 @@ global using Il2CppAssets.Scripts.Simulation.Towers;
 global using Il2CppInterop.Runtime.InteropTypes.Arrays;
 global using HarmonyLib;
 global using Il2CppAssets.Scripts.Unity.UI_New.InGame.TowerSelectionMenu;
+global using uObject=UnityEngine.Object;
+global using static Mothership.SC2ModMain;
 namespace Mothership{}

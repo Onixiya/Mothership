@@ -31,7 +31,7 @@
 			DisplayModel display=carrierBehav.GetModel<DisplayModel>();
             display.display=carrier.display;
             display.positionOffset=new(0,-10,190);
-			carrierBehav.Add(new TowerExpireModel("TowerExpireModel",30,9999,false,false));
+			carrierBehav.Add(new TowerExpireModel("TowerExpireModel",30,9999,false,false,"",""));
             carrierBehav.RemoveModel<AttackModel>();
             carrierBehav.Add(SelectedSoundModel);
             carrierBehav.Add(gameModel.GetTowerFromId("MonkeyBuccaneer-400").behaviors.GetModelClone<AttackModel>("Spawner"));
@@ -42,7 +42,7 @@
             carrierFilter.baseSubTowerIds[0]="TaldarimInterceptor";
             carrierWeapon.projectile.behaviors.GetModel<CreateTowerModel>().tower=TowerTypes["TaldarimInterceptor"].TowerModels[0];
 			carrier.behaviors=carrierBehav.ToArray();
-            SetSounds(carrier,Name+"-",false,true,false,false);
+            SetSounds(carrier,Name+"-",false,true,false,false,false);
             LocManager.textTable.Add(Name,"Tal'darim Carrier");
 			return carrier;
         }

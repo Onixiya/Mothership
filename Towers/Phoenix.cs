@@ -21,7 +21,7 @@
             phoenix.dontDisplayUpgrades=true;
             phoenix.upgrades=new(0);
 			List<Model>phoenixBehav=phoenix.behaviors.ToList();
-			phoenixBehav.Add(new TowerExpireModel("TowerExpireModel",30,9999,false,false));
+			phoenixBehav.Add(new TowerExpireModel("TowerExpireModel",30,9999,false,false,"",""));
 			phoenixBehav.GetModel<DisplayModel>().display=phoenix.display;
             phoenixBehav.RemoveModel<CreateSoundOnUpgradeModel>();
             phoenixBehav.RemoveModel<CreateEffectOnUpgradeModel>();
@@ -39,7 +39,7 @@
 			phoenixAttackBehav.RemoveModel<PatrolPointsSettingModel>();
             phoenixAttackBehav.RemoveModel<FollowTouchSettingModel>();
             phoenixAttackBehav.RemoveModel<LockInPlaceSettingModel>();
-            phoenixAttackBehav.Add(new PursuitSettingModel("PursuitSettingModel",false,30,false));
+            phoenixAttackBehav.Add(new PursuitSettingModel("PursuitSettingModel",false,30,false,false));
             phoenixAttack.behaviors=phoenixAttackBehav.ToArray();
             WeaponModel phoenixWeapon=phoenixAttack.weapons[0];
             phoenixWeapon.rate=0.35f;
